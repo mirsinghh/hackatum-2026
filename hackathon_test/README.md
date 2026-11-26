@@ -1,8 +1,9 @@
 # Hackathon starter
 Servicios: PostgreSQL, FastAPI, Express y HTML/CSS/TypeScript (Vite para compilar, sin framework).
 ## Inicio
+0. Abrir Docker Desktop
 1. Copia `.env.example` a `.env` y cambia la contraseña.
-2. `docker compose --env-file .env up -d --build`
+2. `docker compose --env-file .env up -d --build` o este otro si el compose no funciona: `docker-compose --env-file .env up -d --build`
 3. Abre el frontend en `http://localhost:5173` (TEST) o `http://localhost:6173` (PROD).
 4. APIs: `/api/test`, `/health`; Python Swagger `/docs`; Node Swagger `/docs`.
 5. Logs: `docker compose --env-file .env logs -f`
