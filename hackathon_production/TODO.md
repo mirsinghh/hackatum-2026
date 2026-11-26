@@ -1,0 +1,15 @@
+# TODO Hackathon
+- [ ] Instalar Docker, Git y Claude Code en cada portátil.
+- [ ] Configurar GitHub, ramas feature/*, develop y main.
+- [ ] Copiar `.env.example` a `.env` con contraseña distinta en TEST y PROD.
+- [ ] Levantar ambos Compose y validar PostgreSQL, Python, Node y frontend.
+- [ ] Confirmar tabla `test` con un registro y GET `/api/test` en ambos backends.
+- [ ] Verificar `/health`, documentación `/docs`, logs y CORS.
+- [ ] Añadir tests de integración y GitHub Actions (pendiente de implementar).
+- [ ] Definir proceso versionado de migraciones para cambios posteriores.
+- [ ] Revisar e instalar skills Claude Code de UI/UX, diseño visual, motion y system design.
+- [ ] Configurar hooks/agentes/permisos de Claude Code después de revisarlos.
+- [ ] Preparar colección Bruno/Postman, datos de demo y respaldo de presentación.
+- [ ] Elegir MVP y responsables al conocer challenge.
+- [ ] Probar cambios en TEST y promocionar a PROD con aprobación humana.
+- [ ] Considerar cloud (Vercel, VPS, AWS o infraestructura del evento) más adelante.

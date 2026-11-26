@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hackathon Múnich · Preparación</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color-scheme:dark;background:#101827;color:#edf2fa}body{max-width:980px;margin:auto;padding:32px 20px;line-height:1.6}h1{font-size:2.2rem;margin-bottom:0}h2{margin-top:36px}p{color:#bac9dd}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{border:1px solid #35445b;border-radius:14px;padding:20px;background:#19263a}.card h3{margin:0 0 8px}a{color:#8dc7ff}small{color:#b8c7d9}.tag{display:inline-block;background:#263c59;padding:3px 10px;border-radius:20px;color:#d9eaff}li{margin:8px 0}footer{margin:40px 0;color:#aabbd1}
+</style>
+</head>
+<body>
+<header><span class="tag">Preparación · Hackathon Múnich</span><h1>Kit de desarrollo y Claude Code</h1><p>Plan de referencia. La selección de skills es provisional: revisar instrucciones, permisos, mantenimiento y compatibilidad antes de instalarlas.</p></header>
+<section><h2>Arquitectura prevista</h2><div class="grid">
+<div class="card"><h3>PostgreSQL</h3><p>Base de datos creada al iniciar el contenedor; tabla <code>test</code> con un registro de ejemplo.</p></div>
+<div class="card"><h3>Backends</h3><p>Python (FastAPI) y Node.js (Express), ambos conectados a PostgreSQL. Endpoints <code>/health</code> y <code>/api/test</code>.</p></div>
+<div class="card"><h3>Frontend</h3><p>HTML, CSS y TypeScript puro. Consulta ambos backends y muestra el estado y el resultado del SELECT.</p></div>
+<div class="card"><h3>Entornos</h3><p>TEST y PRODUCCIÓN locales, separados mediante Docker Compose, puertos, variables y volúmenes independientes.</p></div>
+</div></section>
+<section><h2>Skills candidatas para Claude Code</h2><div class="grid">
+<div class="card"><h3>1 · UI/UX</h3><p>Investigación de UX, usabilidad y accesibilidad.</p><a href="https://github.com/cuellarfr/design-skills" target="_blank" rel="noopener noreferrer">Design Skills ↗</a></div>
+<div class="card"><h3>2 · Diseño visual</h3><p>Diseño de interfaces, tipografía, composición y coherencia visual.</p><a href="https://github.com/anthropics/skills/tree/main/skills/frontend-design" target="_blank" rel="noopener noreferrer">Frontend Design (Anthropic) ↗</a></div>
+<div class="card"><h3>3 · Motion Design</h3><p>Animaciones, transiciones y microinteracciones. Es un catálogo, no una skill única.</p><a href="https://github.com/romanticamaj/awesome-ui-motion-skills" target="_blank" rel="noopener noreferrer">Awesome UI Motion Skills ↗</a></div>
+<div class="card"><h3>4 · System Design</h3><p>Requisitos, arquitectura, decisiones técnicas, diagramas y documentación.</p><a href="https://github.com/codejunkie99/system-design-skill" target="_blank" rel="noopener noreferrer">System Design Skill ↗</a></div>
+</div></section>
+<section><h2>Flujo propuesto</h2><ol><li>Analizar el challenge con System Design y documentar la arquitectura en <code>DESIGN.md</code>.</li><li>Definir experiencia de usuario con UI/UX.</li><li>Crear identidad visual y componentes con Frontend Design.</li><li>Añadir motion solo cuando mejore la comprensión y la interacción.</li><li>Implementar con Claude Code siguiendo <code>CLAUDE.md</code> y las skills revisadas en <code>.claude/skills/</code>.</li><li>Validar en TEST con pruebas automáticas; promocionar a PRODUCCIÓN únicamente con aprobación humana.</li></ol></section>
+<section><h2>Checklist adicional</h2><ul><li>Repositorio GitHub compartido, ramas de trabajo, <code>develop</code> y <code>main</code>.</li><li><code>.env.example</code>, README, migraciones, datos de prueba, logs y documentación Swagger/OpenAPI.</li><li>GitHub Actions para pruebas y validaciones; herramientas de consulta de API y PostgreSQL.</li><li>Claude Code configurado, con instrucciones comunes, permisos prudentes y hooks revisados.</li><li>Guion de demo y presentación preparados antes de la entrega.</li></ul></section>
+<section><h2>Despliegue futuro</h2><p>Por ahora, TEST y PRODUCCIÓN se ejecutarán localmente. Más adelante se valorará Vercel (especialmente frontend), un VPS, AWS o la infraestructura facilitada por el hackathon. No se configura cloud en esta fase.</p></section>
+<section><h2>Guía rápida para el hackathon</h2><p>Esta página es también nuestro punto de referencia durante el evento: qué comprobar, qué decidir y qué enseñar.</p>
+<div class="grid">
+<div class="card"><h3>Antes de empezar</h3><label><input type="checkbox"> Docker y dependencias preparados</label><br><label><input type="checkbox"> Acceso a GitHub y Claude Code</label><br><label><input type="checkbox"> TEST funciona en cada portátil</label><br><label><input type="checkbox"> Reglas y tiempos del challenge revisados</label></div>
+<div class="card"><h3>Al conocer el reto</h3><label><input type="checkbox"> Definir problema y usuario</label><br><label><input type="checkbox"> Elegir una única funcionalidad principal (MVP)</label><br><label><input type="checkbox"> Repartir tareas y responsables</label><br><label><input type="checkbox"> Acordar una demo de 2 minutos</label></div>
+<div class="card"><h3>Durante el desarrollo</h3><label><input type="checkbox"> Commits pequeños y frecuentes</label><br><label><input type="checkbox"> Integrar y probar pronto en TEST</label><br><label><input type="checkbox"> No subir secretos ni archivos .env</label><br><label><input type="checkbox"> Mantener una versión estable para demo</label></div>
+<div class="card"><h3>Antes de presentar</h3><label><input type="checkbox"> Validar el recorrido completo</label><br><label><input type="checkbox"> Preparar datos de demostración</label><br><label><input type="checkbox"> Tener capturas o vídeo de respaldo</label><br><label><input type="checkbox"> Ensayar el pitch y revisar el tiempo</label></div>
+</div><p><small>Las casillas se guardan solo en este navegador. No se sincronizan entre compañeros.</small></p></section>
+<section><h2>Notas rápidas del equipo</h2><p>Apuntad aquí la idea, decisiones y bloqueos. Se guardan únicamente en el navegador de este dispositivo.</p><textarea id="team-notes" aria-label="Notas del hackathon" placeholder="Idea / MVP / responsables / bloqueos / próxima acción..." style="width:100%;min-height:145px;box-sizing:border-box;padding:14px;border-radius:12px;background:#19263a;color:#edf2fa;border:1px solid #35445b;font:inherit"></textarea></section>
+
+<footer>Documento de planificación: no implica que los servicios o las skills estén ya instalados.</footer>
+<section><h2>Estado de las conexiones</h2><button id="refresh" type="button">Comprobar conexiones</button><div class="grid"><div class="card"><h3>Python / FastAPI</h3><pre id="python-result" style="white-space:pre-wrap">Pendiente</pre></div><div class="card"><h3>Node.js / Express</h3><pre id="node-result" style="white-space:pre-wrap">Pendiente</pre></div></div></section><script type="module" src="/src/main.ts"></script></body></html>

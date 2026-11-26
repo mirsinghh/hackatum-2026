@@ -1,0 +1,12 @@
+import express from 'express';
+import cors from 'cors';
+import pg from 'pg';
+import swaggerUi from 'swagger-ui-express';
+const app=express();
+const pool=new pg.Pool({host:process.env.DB_HOST||'db',port:Number(process.env.DB_PORT||5432),database:process.env.POSTGRES_DB,user:process.env.POSTGRES_USER,password:process.env.POSTGRES_PASSWORD,connectionTimeoutMillis:3000});
+app.use(cors({origin:process.env.FRONTEND_ORIGIN||'http://localhost:5173'}));
+const docs={openapi:'3.0.0',info:{title:'Hackathon Node API',version:'1.0.0'},paths:{'/health':{get:{responses:{200:{description:'Healthy'},503:{description:'Unavailable'}}}},'/api/test':{get:{responses:{200:{description:'Rows from test'},503:{description:'Unavailable'}}}}}};
+app.use('/docs',swaggerUi.serve,swaggerUi.setup(docs));
+app.get('/health',async(_req,res)=>{try{await pool.query('SELECT 1');res.json({status:'ok',service:'node',database:'connected'});}catch(e){console.error(e.message);res.status(503).json({error:'Database unavailable'});}});
+app.get('/api/test',async(_req,res)=>{try{const {rows}=await pool.query('SELECT id, message FROM test ORDER BY id');res.json({service:'node',database:'connected',rows});}catch(e){console.error(e.message);res.status(503).json({error:'Database unavailable'});}});
+app.listen(3000,'0.0.0.0',()=>console.log('Node API listening on 3000'));
